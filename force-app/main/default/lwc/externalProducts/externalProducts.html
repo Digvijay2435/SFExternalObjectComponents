@@ -1,0 +1,44 @@
+<template>
+    <div class="slds-theme-default">
+        <c-list-view-header> </c-list-view-header>
+        <div class="product-table-container">
+            <table class="slds-table slds-table_bordered slds-table_fixed-layout slds-table_resizable-cols">
+                <thead>
+                    <tr class="slds-line-height_reset">
+                        <th class="slds-is-resizable slds-is-sortable">Product Image</th>
+                        <th class="slds-is-resizable slds-is-sortable">Product Name</th>
+                        <th class="slds-is-resizable slds-is-sortable">Brand</th>
+                        <th class="slds-is-resizable slds-is-sortable">Rating</th>
+                        <th class="slds-is-resizable slds-is-sortable">Price</th>
+                    </tr>
+                </thead>
+                <tbody if:true={products}>
+                    <template for:each={products} for:item="product">
+                        <tr key={product.Id}>
+                            <td>
+                                <div class="product-image"><img src={product.ImageUrl__c} alt="Product Image" data-id={product.Id} onclick={viewProductDetails}></div>
+                            </td>
+                            <td>
+                                <div><a href="#" data-id={product.Id} onclick={openProductDetails}>{product.Name__c}</a></div>
+                            </td>
+                            <td>
+                                <div>{product.Brand__c}</div>
+                            </td>
+                            <td>
+                                <div class="rating">
+                                    <span>{product.Rating__c}</span>
+                                    <lightning-icon icon-name="utility:favorite" alternative-text="Rating"
+                                        size="xx-small" title="Rating">
+                                    </lightning-icon>
+                                </div>
+                            </td>
+                            <td>
+                                <div>$ {product.Price__c}</div>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</template>

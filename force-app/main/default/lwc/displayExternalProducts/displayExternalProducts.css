@@ -1,0 +1,51 @@
+.product-header{
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.parent-container{
+    display: grid;
+    grid-template-columns: 80% 20%;
+    padding: 1.5rem;
+}
+
+.product-details{
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 1.5rem;
+}
+
+.info, .product-header{
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-bottom: 1px dotted;
+    padding-bottom: 0.25rem;
+}
+
+.name, .description{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.name span{
+    font-size: 1.5rem !important;
+    font-weight: bold !important;
+}
+.description{
+    font-size: 14px !important;
+}
+
+label{
+    font-size: 14px;
+    font-weight: bold;
+}
+
+span{
+    font-size: 16px;
+}
+
+.product-image{
+    text-align: center;
+}

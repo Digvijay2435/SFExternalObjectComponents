@@ -1,0 +1,49 @@
+<template>
+    <div class="slds-theme_default product-header" if:true={product}>
+        <div class="name ">
+            <lightning-icon icon-name="standard:products" alternative-text="Product Logo" size="large"
+                title="Product"></lightning-icon>
+            <span>{product.Name__c}</span>
+        </div>
+        <div class="description">
+            <label>Description</label>
+            <span>{product.Description__c}</span>
+        </div>
+    </div>
+    <div class="slds-theme_default parent-container" if:true={product}>
+        <div class="product-details">
+
+            <div class="category info">
+                <label>Category</label>
+                <span>{product.Category__c}</span>
+            </div>
+            <div class="brand info">
+                <label>Brand</label>
+                <span>{product.Brand__c}</span>
+            </div>
+            <div class="stock info">
+                <label>Stock</label>
+                <span>{product.StockQuantity__c}</span>
+            </div>
+            <div class="colors info">
+                <label>Colors</label>
+                <span>{product.ColorsAvailable__c}</span>
+            </div>
+            <div class="rating info">
+                <label>Rating</label>
+                <span>{product.Rating__c}</span>
+            </div>
+            <div class="reviews info">
+                <label>Reviews Count</label>
+                <span>{product.ReviewsCount__c}</span>
+            </div>
+            <div class="features info">
+                <label>Features</label>
+                <span>{product.Features__c}</span>
+            </div>
+        </div>
+        <div class="product-image">
+            <img src={product.ImageUrl__c} alt="Product Image" />
+        </div>
+    </div>
+</template>
